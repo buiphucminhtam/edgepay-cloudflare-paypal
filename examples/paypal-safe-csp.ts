@@ -52,10 +52,16 @@ export function buildPaypalSafeCsp(options: PaypalCspOptions = {}): string {
     ...extraScriptSrc,
   ];
 
-  // PayPal Smart Buttons inject inline styles into the mount container.
-  const styleSrc = ["'self'", "'unsafe-inline'", ...extraStyleSrc];
+  // PayPal Smart Buttons and guest card fields inject inline styles and load PayPal fonts.
+  const styleSrc = [
+    "'self'",
+    "'unsafe-inline'",
+    'https://*.paypal.com',
+    'https://*.paypalobjects.com',
+    ...extraStyleSrc,
+  ];
 
-  const fontSrc = ["'self'", ...extraFontSrc];
+  const fontSrc = ["'self'", 'https://*.paypalobjects.com', 'data:', ...extraFontSrc];
 
   const imgSrc = [
     "'self'",
@@ -65,16 +71,18 @@ export function buildPaypalSafeCsp(options: PaypalCspOptions = {}): string {
     'data:',
   ];
 
+  // Include cardinalcommerce.com for 3-D Secure (3DS) guest Debit/Credit Card verification.
   const connectSrc = [
     "'self'",
     ...paypalOrigins,
     'https://*.paypalobjects.com',
+    'https://*.cardinalcommerce.com',
     ...(includeCloudflareInsights ? ['https://cloudflareinsights.com'] : []),
     ...extraConnectSrc,
   ];
 
-  // Required for Smart Buttons and expanded guest Debit/Credit Card fields.
-  const frameSrc = [...paypalOrigins];
+  // Required for Smart Buttons, expanded guest Debit/Credit Card fields, and 3DS challenges.
+  const frameSrc = [...paypalOrigins, 'https://*.paypalobjects.com', 'https://*.cardinalcommerce.com'];
 
   return [
     "default-src 'self'",
@@ -84,6 +92,7 @@ export function buildPaypalSafeCsp(options: PaypalCspOptions = {}): string {
     `img-src ${imgSrc.join(' ')}`,
     `connect-src ${connectSrc.join(' ')}`,
     `frame-src ${frameSrc.join(' ')}`,
+    `child-src ${frameSrc.join(' ')}`,
     "object-src 'none'",
     "frame-ancestors 'none'",
     "base-uri 'self'",

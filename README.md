@@ -22,6 +22,13 @@ EdgePay Starter Kit packages the exact Cloudflare Workers + Hono + D1 + PayPal O
 | Security | PayPal-compatible `Content-Security-Policy`, `HSTS`, `X-Frame-Options`, `X-Content-Type-Options`, SHA-256 timing-safe token verification |
 | Tests | Vitest unit tests covering capture validation and token comparison |
 
+## Free Open-Source Reference Snippets
+
+Even if you are rolling your own PayPal integration from scratch on Cloudflare Workers, grab these two standalone references from `examples/`:
+
+- [`examples/paypal-safe-csp.ts`](./examples/paypal-safe-csp.ts): Drop-in Cloudflare Workers CSP and security headers helper tuned so PayPal Smart Buttons and guest card iframes never break silently.
+- [`examples/verify-capture-checklist.md`](./examples/verify-capture-checklist.md): Production checklist and TypeScript validation snippet for PayPal Orders API v2 server-side capture verification, `NO_SHIPPING` digital goods flags, idempotent retries, and non-Stripe country testing quirks.
+
 ## What Is Included in the Full Starter ZIP ($19 One-Time)
 
 ```text
